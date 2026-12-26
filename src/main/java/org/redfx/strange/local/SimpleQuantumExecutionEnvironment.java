@@ -125,7 +125,7 @@ public class SimpleQuantumExecutionEnvironment implements QuantumExecutionEnviro
         p.setResult(result);
         return result;
     }
-
+    
     /** {@inheritDoc} */
     @Override
     public void runProgram(Program p, Consumer<Result> result) {
