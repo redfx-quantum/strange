@@ -1,7 +1,7 @@
 GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
 Strange,org.redfx.strange.cloud,CloudlinkQuantumExecutionEnvironment,3,0,0,0,1,0,1,0,1,0
 Strange,org.redfx.strange.cloud,ResultConverter,3,0,0,0,1,0,1,0,1,0
-Strange,org.redfx.strange.algorithm,Classic,303,620,25,53,58,107,18,33,5,7
+Strange,org.redfx.strange.algorithm,Classic,308,624,25,53,61,108,18,33,5,7
 Strange,org.redfx.strange,BlockGate,47,79,2,2,11,23,9,14,8,13
 Strange,org.redfx.strange,Result,75,292,8,32,16,65,10,24,5,9
 Strange,org.redfx.strange,Program,40,175,1,15,10,42,4,19,3,12
