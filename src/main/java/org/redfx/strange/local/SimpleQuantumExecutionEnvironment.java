@@ -99,6 +99,7 @@ public class SimpleQuantumExecutionEnvironment implements QuantumExecutionEnviro
         int cnt = 0;
         result.setIntermediateProbability(0, probs);
         LOG.fine("START RUN, number of steps = " + simpleSteps.size());
+        LOG.info("Steps = "+simpleSteps);
         for (Step step : simpleSteps) {
             if (!step.getGates().isEmpty()) {
                 LOG.finer("RUN STEP " + step + ", cnt = " + cnt);

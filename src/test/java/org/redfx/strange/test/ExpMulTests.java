@@ -353,7 +353,80 @@ public class ExpMulTests extends BaseGateTests {
             assertEquals(amps[i], .25, 0.001);
         }
     }
-    
+
+    @Test
+    public void testExpModDetail() {
+        //  H { 1 x 3 ^ A mod 7}
+        int mod = 7;
+        int a = 3;
+        int length = (int) Math.ceil(Math.log(mod) / Math.log(2));
+        int offset = 2 ;
+        int dim0 = 1 << offset;
+        assertEquals(dim0, 4);
+        Program p = new Program(2 * length + 2 + offset);
+        Step prep = new Step();
+        for (int i = 0; i < offset; i++) {
+            prep.addGate(new Hadamard(i));
+        }
+        
+        Step prepAnc = new Step(new X(length + 1 + offset));
+        p.addStep(prep);
+        p.addStep(prepAnc);
+        for (int i = offset - 1; i > - 1; i--) {
+            int m = 1;
+            for (int j = 0; j < 1 << i; j++) {
+                m = m * a % mod;
+            }
+            System.err.println("CReate MulModulus, i = "+i+", m = "+m+", a = "+a+", MOD = "+mod);
+            MulModulus mul = new MulModulus(length, 2 * length-1, m, mod);
+            ControlledBlockGate cbg = new ControlledBlockGate(mul, offset, i);
+            p.addStep(new Step(cbg));
+        }
+//        p.addStep(new Step(new InvFourier(offset, 0)));
+        Result result = runProgram(p);
+        Complex[] probs = result.getProbability();
+        Qubit[] q = result.getQubits();
+        for (int i = 0; i < p.getNumberQubits(); i++) {
+            System.err.println("q["+i+"]: "+q[i].getProbability());
+        }
+    }
+
+    @Test
+    public void testExpModDetail2() {
+        //  H { 1 x 3 ^ A mod 7}
+        int mod = 7;
+        int a = 3;
+        int length = 3;
+
+        Program p = new Program(3 * length +2);
+        Step prep = new Step();
+        for (int i = 0; i < length-1; i++) {
+            prep.addGate(new Hadamard(i));
+        }
+        
+        Step prepAnc = new Step(new X(length + 1 ));
+        p.addStep(prep);
+        p.addStep(prepAnc);
+        for (int i = length - 1; i > 0; i--) {
+            int m = 1;
+            for (int j = 0; j < 1 << i; j++) {
+                m = m * a % mod;
+            }
+            System.err.println("CReate MulModulus, i = "+i+", m = "+m+", a = "+a+", MOD = "+mod);
+            MulModulus mul = new MulModulus(0,  length-1, m, mod);
+            ControlledBlockGate cbg = new ControlledBlockGate(mul, length, i);
+            p.addStep(new Step(cbg));
+        }
+//        p.addStep(new Step(new InvFourier(offset, 0)));
+        Result result = runProgram(p);
+        Complex[] probs = result.getProbability();
+        Qubit[] q = result.getQubits();
+        for (int i = 0; i < p.getNumberQubits(); i++) {
+            System.err.println("q["+i+"]: "+q[i].getProbability());
+        }
+    }
+
+
     @Test
     public void period7_15() {
         int p = measurePeriod(7, 15);
