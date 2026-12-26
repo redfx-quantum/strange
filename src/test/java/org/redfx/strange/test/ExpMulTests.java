@@ -353,7 +353,7 @@ public class ExpMulTests extends BaseGateTests {
             assertEquals(amps[i], .25, 0.001);
         }
     }
-
+    
     @Test
     public void period7_15() {
         int p = measurePeriod(7, 15);
